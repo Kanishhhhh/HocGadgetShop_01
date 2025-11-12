@@ -1,0 +1,80 @@
+<h1>Inventory</h1>
+
+<!-- (ngSubmit)="onSubmit()" calls the method when the form is submitted -->
+<form class="row g-3 mb-4" (ngSubmit)="onSubmit()" novalidate>
+  
+  <!-- Product ID input -->
+  <div class="col-md-3">
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Product ID"
+      [(ngModel)]="inventoryForm.productId"
+      name="productId"
+    />
+  </div>
+
+  <!-- Product Name dropdown (optional, not used in TS yet) -->
+  <div class="col-md-3">
+    <select class="form-select" [ngModel]="inventoryForm.productName" name="productName">
+      <option selected>Choose...</option>
+      <option>Earphones</option>
+      <option>Mobile</option>
+      <option>Playstation</option>
+    </select>
+  </div>
+
+  <!-- Stock input -->
+  <div class="col-md-3">
+    <input
+      type="number"
+      class="form-control"
+      placeholder="0"
+      [(ngModel)]="inventoryForm.availability"
+      name="stock"
+    />
+  </div>
+
+  <!-- Reorder input -->
+  <div class="col-md-3">
+    <input
+      type="number"
+      class="form-control"
+      placeholder="0"
+      [(ngModel)]="inventoryForm.recordPoint"
+      name="reorder"
+    />
+  </div>
+
+  <!-- Submit button -->
+  <div>
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </div>
+
+</form>
+
+<!-- Inventory Details Table -->
+<h4>Inventory Details</h4>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Product Id</th>
+      <th>Stock Available</th>
+      <th>Reorder Point</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of inventory; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ item.productId }}</td>
+      <td>{{ item.stock }}</td>
+      <td>{{ item.reorder }}</td>
+      <td>
+        <button class="btn btn-sm btn-primary me-2">Edit</button>
+        <button class="btn btn-sm btn-danger">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
